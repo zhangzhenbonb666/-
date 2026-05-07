@@ -1,0 +1,136 @@
+{
+  "meta": {
+    "task": "接通 GUI 菜单中 _load_data / _export_report / _show_data_analysis 三个桩方法",
+    "source_doc": "GUI菜单桩方法接通-代码编程步骤.md",
+    "files_under_test": ["src/gui/main_window.py"],
+    "total_checkpoints": 18
+  },
+  "checkpoints": [
+    {
+      "id": "E01",
+      "category": "导入检查",
+      "title": "main_window.py 新增 os 导入（如原本缺失）",
+      "verify": "检查文件头部是否有 import os",
+      "expected": "import os 存在于文件头部"
+    },
+    {
+      "id": "E02",
+      "category": "导入检查",
+      "title": "main_window.py 新增 DataAnalyzer 导入",
+      "verify": "检查文件头部是否有 from src.data.data_analyzer import DataAnalyzer",
+      "expected": "导入语句存在且路径正确"
+    },
+    {
+      "id": "E03",
+      "category": "导入检查",
+      "title": "main_window.py 新增 JitterAnalyzer 导入",
+      "verify": "检查文件头部是否有 from src.data.jitter_analyzer import JitterAnalyzer",
+      "expected": "导入语句存在且路径正确"
+    },
+    {
+      "id": "E04",
+      "category": "导入检查",
+      "title": "main_window.py 新增 ReportGenerator 导入",
+      "verify": "检查文件头部是否有 from src.report.report_generator import ReportGenerator",
+      "expected": "导入语句存在且路径正确"
+    },
+    {
+      "id": "E05",
+      "category": "加载数据",
+      "title": "_load_data 加载 CSV 后输出统计摘要",
+      "verify": "选择一个有效的 CSV 文件，点击文件→加载数据",
+      "expected": "日志中显示至少一个数据列的均值/最大/最小/标准差，以及总列数"
+    },
+    {
+      "id": "E06",
+      "category": "加载数据",
+      "title": "_load_data 对空 CSV 文件给出合理提示",
+      "verify": "选择一个无数据的空 CSV，点击文件→加载数据",
+      "expected": "日志显示'数据为空或格式不正确'，不抛出异常"
+    },
+    {
+      "id": "E07",
+      "category": "加载数据",
+      "title": "_load_data 对无效文件捕获异常",
+      "verify": "选择一个非 CSV 格式文件（如 .txt），点击加载数据",
+      "expected": "日志显示'加载失败: ...'，程序不崩溃"
+    },
+    {
+      "id": "E08",
+      "category": "导出报告",
+      "title": "_export_report 生成 Word 文档到指定路径",
+      "verify": "在有采集数据的情况下，点文件→导出报告，选择路径保存",
+      "expected": "指定路径生成 .docx 文件，日志显示'报告已导出: ...'"
+    },
+    {
+      "id": "E09",
+      "category": "导出报告",
+      "title": "_export_report 无数据时仍生成基本报告",
+      "verify": "未运行测试的情况下点导出报告",
+      "expected": "仍生成包含产品信息(型号/时间)的 Word 文档，不崩溃"
+    },
+    {
+      "id": "E10",
+      "category": "导出报告",
+      "title": "_export_report 取消保存时不执行任何操作",
+      "verify": "点文件→导出报告，点击对话框取消",
+      "expected": "不生成文件，日志无'报告已导出'记录"
+    },
+    {
+      "id": "E11",
+      "category": "导出报告",
+      "title": "_export_report 异常时捕获并记录日志",
+      "verify": "选择一个只读目录作为保存路径",
+      "expected": "日志显示'导出报告失败: ...'，程序不崩溃"
+    },
+    {
+      "id": "E12",
+      "category": "数据分析",
+      "title": "_show_data_analysis 无数据时弹窗提示",
+      "verify": "未运行测试且未加载CSV时，点工具→数据分析",
+      "expected": "弹出 QMessageBox 提示'暂无测试数据'，包含'请先运行测试'或类似指引"
+    },
+    {
+      "id": "E13",
+      "category": "数据分析",
+      "title": "_show_data_analysis 有数据时输出功率分析",
+      "verify": "运行测试采集数据后，点工具→数据分析",
+      "expected": "日志显示功率分析的均值/峰峰值/标准差"
+    },
+    {
+      "id": "E14",
+      "category": "数据分析",
+      "title": "_show_data_analysis 输出抖动分析",
+      "verify": "同上，检查日志中的抖动分析输出",
+      "expected": "日志显示峰峰抖动/标准差抖动/最大步长"
+    },
+    {
+      "id": "E15",
+      "category": "数据分析",
+      "title": "_show_data_analysis 输出温度抖动分析",
+      "verify": "CSV 包含温箱温度列时，检查 warming/cooling/stable 阶段输出",
+      "expected": "日志显示各温度变化阶段的均值/抖动PP/点数"
+    },
+    {
+      "id": "E16",
+      "category": "数据分析",
+      "title": "_show_data_analysis 输出温度分析",
+      "verify": "检查温度分析日志",
+      "expected": "日志显示泵浦温度等关键温度的均值/范围"
+    },
+    {
+      "id": "E17",
+      "category": "数据分析",
+      "title": "_show_data_analysis 输出整机功耗",
+      "verify": "检查整机功耗日志",
+      "expected": "日志显示'整机功耗估算: XXX W'"
+    },
+    {
+      "id": "E18",
+      "category": "数据分析",
+      "title": "_show_data_analysis 异常时捕获并记录",
+      "verify": "提供格式异常的数据文件",
+      "expected": "日志显示'数据分析失败: ...'，程序不崩溃"
+    }
+  ]
+}

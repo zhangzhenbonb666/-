@@ -1,0 +1,60 @@
+{
+  "power_supplies": [
+    {
+      "name": "电源1",
+      "type": "GPD",
+      "connection": "VISA",
+      "resource": "",
+      "channels": [
+        1,
+        2
+      ]
+    },
+    {
+      "name": "电源2",
+      "type": "GPD",
+      "connection": "VISA",
+      "resource": "",
+      "channels": [
+        1,
+        2
+      ]
+    },
+    {
+      "name": "电源3",
+      "type": "GPD",
+      "connection": "VISA",
+      "resource": "",
+      "channels": [
+        1,
+        2
+      ]
+    }
+  ],
+  "power_meters": [
+    {
+      "name": "功率计1",
+      "type": "PM100D",
+      "connection": "VISA",
+      "resource": "",
+      "wavelength": 1550
+    },
+    {
+      "name": "功率计2",
+      "type": "PM100D",
+      "connection": "VISA",
+      "resource": "",
+      "wavelength": 1550
+    }
+  ],
+  "product_serial": {
+    "port": "COM3",
+    "baudrate": 115200,
+    "timeout": 2.0
+  },
+  "temp_chamber": {
+    "connection": "Serial",
+    "port": "COM4",
+    "baudrate": 9600
+  }
+}

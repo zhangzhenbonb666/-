@@ -1,0 +1,62 @@
+{
+    "XW": {
+        "name": "星网光纤放大器",
+        "work_currents": {"LD1": 3.5, "LD2": 3.5, "LD3": 3.5, "LD4": 3.5},
+        "power_on_sequence": ["电源1", "电源2", "电源3"],
+        "power_on_delay": 0.5,
+        "power_off_sequence": ["电源1", "电源2", "电源3"],
+        "cold_startup_steps": [1.0, 2.0, 3.0, 3.5],
+        "cold_startup_wait": 5,
+        "hot_startup_wait": 3
+    },
+    "XW组网星": {
+        "name": "星网组网星光纤放大器",
+        "work_currents": {"LD1": 3.8, "LD2": 3.8, "LD3": 3.8, "LD4": 3.8},
+        "power_on_sequence": ["电源1", "电源2", "电源3"],
+        "power_on_delay": 1.0,
+        "power_off_sequence": ["电源3", "电源2", "电源1"],
+        "cold_startup_steps": [0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 3.8],
+        "cold_startup_wait": 3,
+        "hot_startup_wait": 3
+    },
+    "FGW低轨": {
+        "name": "FGW低轨光纤放大器",
+        "work_currents": {"LD1": 3.0, "LD2": 3.0, "LD3": 3.0, "LD4": 3.0},
+        "power_on_sequence": ["电源1", "电源2", "电源3"],
+        "power_on_delay": 1.0,
+        "power_off_sequence": ["电源3", "电源2", "电源1"],
+        "cold_startup_steps": [1.0, 2.0, 3.0],
+        "cold_startup_wait": 5,
+        "hot_startup_wait": 3
+    },
+    "FGW高轨": {
+        "name": "FGW高轨光纤放大器",
+        "work_currents": {"LD1": 4.0, "LD2": 4.0, "LD3": 4.0, "LD4": 4.0},
+        "power_on_sequence": ["电源3", "电源1", "电源2"],
+        "power_on_delay": 0.5,
+        "power_off_sequence": ["电源1", "电源2", "电源3"],
+        "cold_startup_steps": [1.0, 2.0, 3.0, 4.0],
+        "cold_startup_wait": 5,
+        "hot_startup_wait": 3
+    },
+    "XXJH": {
+        "name": "XXJH光源模块",
+        "work_currents": {"LD1": 2.5, "LD2": 2.5, "LD3": 2.5, "LD4": 2.5},
+        "power_on_sequence": ["电源2", "电源1", "电源3"],
+        "power_on_delay": 0.5,
+        "power_off_sequence": ["电源1", "电源2", "电源3"],
+        "cold_startup_steps": [0.5, 1.0, 1.5, 2.0, 2.5],
+        "cold_startup_wait": 5,
+        "hot_startup_wait": 3
+    },
+    "XW1拖1": {
+        "name": "XW一代增强光纤放大器",
+        "work_currents": {"LD1": 3.2, "LD2": 3.2, "LD3": 3.2, "LD4": 3.2},
+        "power_on_sequence": ["电源1", "电源3", "电源2"],
+        "power_on_delay": 0.5,
+        "power_off_sequence": ["电源2", "电源3", "电源1"],
+        "cold_startup_steps": [1.0, 2.0, 3.2],
+        "cold_startup_wait": 5,
+        "hot_startup_wait": 3
+    }
+}

@@ -1,0 +1,156 @@
+{
+  "meta": {
+    "task": "接通仪器驱动 / 遥测解析 / 软件更新 共 11 个桩方法",
+    "source_doc": "仪器与底层桩方法接通-代码编程步骤.md",
+    "files_under_test": [
+      "src/instruments/power_supply.py",
+      "src/instruments/power_meter.py",
+      "src/instruments/wavelength_meter.py",
+      "src/data/telemetry_parser.py",
+      "src/utils/software_updater.py"
+    ],
+    "total_checkpoints": 20
+  },
+  "checkpoints": [
+    {
+      "id": "F01",
+      "category": "仪器驱动",
+      "title": "GPDPowerSupply 不再是空 pass 类",
+      "verify": "检查 GPDPowerSupply 类体是否包含方法覆写或至少一个 __init__/文档注释说明兼容性",
+      "expected": "类体中有具体实现或已验证兼容的说明注释，不再只有 pass"
+    },
+    {
+      "id": "F02",
+      "category": "仪器驱动",
+      "title": "GPDPowerSupply 支持 GPIB 地址参数",
+      "verify": "检查 __init__ 是否接受 gpib_address 参数，或文档注明使用 VISA resource string 格式",
+      "expected": "可通过某种方式指定 GPIB 地址（gpib_address 参数或 resource string）"
+    },
+    {
+      "id": "F03",
+      "category": "仪器驱动",
+      "title": "GPPPowerSupply 不再是空 pass 类",
+      "verify": "检查 GPPPowerSupply 类体",
+      "expected": "类体中有具体实现（如 set_internal_resistance 等 GPP 特有方法）或已验证兼容的注释"
+    },
+    {
+      "id": "F04",
+      "category": "仪器驱动",
+      "title": "JWPowerMeter 不再是空 pass 类",
+      "verify": "检查 JWPowerMeter 类体",
+      "expected": "类体中有具体实现或已验证兼容的注释"
+    },
+    {
+      "id": "F05",
+      "category": "仪器驱动",
+      "title": "CaiHuangPowerMeter 实现串口协议通讯",
+      "verify": "检查是否覆写 connect/read_power/query 等方法以支持串口协议而非 VISA",
+      "expected": "connect() 使用 SerialComm 实例；read_power() 实现自定义协议解析"
+    },
+    {
+      "id": "F06",
+      "category": "仪器驱动",
+      "title": "CaiHuangPowerMeter 串口连接可正常工作",
+      "verify": "连接实际彩煌功率计，调用 connect() 然后 read_power()",
+      "expected": "connect() 返回 True；read_power() 返回合理的功率值(非 None/0)"
+    },
+    {
+      "id": "F07",
+      "category": "仪器驱动",
+      "title": "IMAQ6370C 不再是空 pass 类",
+      "verify": "检查 IMAQ6370C 类体",
+      "expected": "类体中有具体实现（如扫描范围设置、光谱数据读取、峰值搜索等特有功能）"
+    },
+    {
+      "id": "F08",
+      "category": "仪器驱动",
+      "title": "IMAQ6370C 扫描和峰值搜索功能",
+      "verify": "调用 IMAQ6370C 的扫描和 SMSR 方法",
+      "expected": "能正确设置波长范围并读取 SMSR 值"
+    },
+    {
+      "id": "F09",
+      "category": "遥测解析",
+      "title": "_parse_fgw_low 不再委托通用解析",
+      "verify": "检查 _parse_fgw_low 方法体，确认它使用 FGW 低轨专用帧格式而非仅调用 _parse_generic",
+      "expected": "方法体包含 FGW 低轨产品的特定字段/偏移量解析逻辑，或明确注释说明帧格式与 XW 一致"
+    },
+    {
+      "id": "F10",
+      "category": "遥测解析",
+      "title": "_parse_fgw_high 不再委托通用解析",
+      "verify": "检查 _parse_fgw_high 方法体",
+      "expected": "方法体包含 FGW 高轨专用解析，或明确注释说明与 XW 帧格式一致"
+    },
+    {
+      "id": "F11",
+      "category": "遥测解析",
+      "title": "_parse_xxjh 不再委托通用解析",
+      "verify": "检查 _parse_xxjh 方法体",
+      "expected": "方法体包含 XXJH 专用解析，或明确注释说明与 XW 帧格式一致"
+    },
+    {
+      "id": "F12",
+      "category": "遥测解析",
+      "title": "_parse_xw1t1 不再委托通用解析",
+      "verify": "检查 _parse_xw1t1 方法体",
+      "expected": "方法体包含 XW1拖1 专用解析，或明确注释说明与 XW 帧格式一致"
+    },
+    {
+      "id": "F13",
+      "category": "遥测解析",
+      "title": "FGW 低轨产品遥测采集字段完整",
+      "verify": "使用 FGW 低轨产品发送遥测帧，检查 read_telemetry() 返回值",
+      "expected": "返回的字典包含该产品预期所有遥测字段（LD电流、温度、能量监测等），值在合理范围内"
+    },
+    {
+      "id": "F14",
+      "category": "遥测解析",
+      "title": "遥测解析异常帧不崩溃",
+      "verify": "向各产品解析方法传入长度不足的字节数据",
+      "expected": "返回空字典 {}，不抛出异常"
+    },
+    {
+      "id": "F15",
+      "category": "软件更新",
+      "title": "check_for_updates 可连接更新服务器",
+      "verify": "调用 check_for_updates(update_server='https://有效的更新服务器')",
+      "expected": "返回包含 version/download_url/changelog 的字典，或无更新时返回 None"
+    },
+    {
+      "id": "F16",
+      "category": "软件更新",
+      "title": "check_for_updates 网络异常不崩溃",
+      "verify": "传入无效 URL 或断网时调用 check_for_updates",
+      "expected": "返回 None，不抛出异常"
+    },
+    {
+      "id": "F17",
+      "category": "软件更新",
+      "title": "apply_update 正确备份当前版本",
+      "verify": "提供测试更新包，调用 apply_update",
+      "expected": "backup 目录下生成备份，包含 src/ 和 main.py"
+    },
+    {
+      "id": "F18",
+      "category": "软件更新",
+      "title": "apply_update 正确解压并覆盖文件",
+      "verify": "准备包含不同版本号的 main.py 的 zip 包，调用 apply_update",
+      "expected": "更新包中的文件替换到项目目录对应位置"
+    },
+    {
+      "id": "F19",
+      "category": "软件更新",
+      "title": "apply_update 失败时返回 False",
+      "verify": "提供损坏的 zip 文件或只读目录",
+      "expected": "返回 False，不抛出异常"
+    },
+    {
+      "id": "F20",
+      "category": "软件更新",
+      "title": "download_update URL 下载功能正常",
+      "verify": "提供一个可访问的测试文件 URL，调用 download_update(url, target_path)",
+      "expected": "文件下载到 target_path，返回 True；文件内容与 URL 一致"
+    }
+  ]
+}

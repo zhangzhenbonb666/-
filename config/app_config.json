@@ -1,0 +1,9 @@
+{
+  "app_name": "光放自动化测试系统",
+  "version": "2.0.0",
+  "data_dir": "data",
+  "log_level": "INFO",
+  "collection_interval": 0.5,
+  "auto_save_interval": 60,
+  "email_notification": false
+}

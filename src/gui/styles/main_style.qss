@@ -1,0 +1,103 @@
+/* 光放自动化测试系统 - 主样式表 */
+
+QMainWindow {
+    background-color: #f5f5f5;
+}
+
+QGroupBox {
+    font-weight: bold;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    margin-top: 10px;
+    padding-top: 15px;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 10px;
+    padding: 0 5px;
+}
+
+QPushButton {
+    background-color: #4a90d9;
+    color: white;
+    border: none;
+    border-radius: 3px;
+    padding: 6px 16px;
+    font-size: 13px;
+}
+
+QPushButton:hover {
+    background-color: #357abd;
+}
+
+QPushButton:pressed {
+    background-color: #2a5f9e;
+}
+
+QPushButton:disabled {
+    background-color: #cccccc;
+    color: #888888;
+}
+
+QPushButton#stop_btn {
+    background-color: #d9534f;
+}
+
+QPushButton#stop_btn:hover {
+    background-color: #c9302c;
+}
+
+QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox {
+    border: 1px solid #cccccc;
+    border-radius: 3px;
+    padding: 4px 8px;
+    background-color: white;
+}
+
+QTextEdit {
+    border: 1px solid #cccccc;
+    border-radius: 3px;
+    background-color: #fafafa;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+}
+
+QProgressBar {
+    border: 1px solid #cccccc;
+    border-radius: 3px;
+    text-align: center;
+    height: 20px;
+}
+
+QProgressBar::chunk {
+    background-color: #4a90d9;
+    border-radius: 2px;
+}
+
+QTabWidget::pane {
+    border: 1px solid #cccccc;
+    border-radius: 3px;
+}
+
+QTabBar::tab {
+    background-color: #e8e8e8;
+    border: 1px solid #cccccc;
+    padding: 6px 16px;
+    margin-right: 2px;
+}
+
+QTabBar::tab:selected {
+    background-color: white;
+    border-bottom-color: white;
+}
+
+QStatusBar {
+    background-color: #e8e8e8;
+    border-top: 1px solid #cccccc;
+}
+
+QDockWidget::title {
+    background-color: #e8e8e8;
+    padding: 4px;
+}

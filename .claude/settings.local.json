@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(sed 's/.*\\\\.//')",
+      "Bash(iconv -f GBK -t UTF-8)",
+      "Bash(python3 -c \" import csv, codecs with open\\(r'D:\\\\zzb\\\\交接\\\\光放自动化测试系统\\\\仓库\\\\xw光放自动化测试软件（公开）\\\\数据（公开）\\\\采集数据-260302155321-1.csv', 'r', encoding='gbk'\\) as f: for i, line in enumerate\\(f\\): if i < 3: print\\(line.strip\\(\\)\\) \")",
+      "Bash(python3 *)",
+      "Bash(python *)",
+      "Bash(pip list *)",
+      "Bash(mkdir -p \"D:/zzb/项目/光放自动化测试系统/aicoding/整体框架设计/实现中\")",
+      "Bash(mv 仪器配置对话框接通-代码编程步骤.md 仪器配置对话框接通-验收清单.json GUI菜单桩方法接通-代码编程步骤.md GUI菜单桩方法接通-验收清单.json 仪器与底层桩方法接通-代码编程步骤.md 仪器与底层桩方法接通-验收清单.json \"D:/zzb/项目/光放自动化测试系统/aicoding/整体框架设计/实现中/\")"
+    ]
+  }
+}

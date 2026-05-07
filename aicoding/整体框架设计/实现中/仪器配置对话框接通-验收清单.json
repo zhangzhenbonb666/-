@@ -1,0 +1,108 @@
+{
+  "meta": {
+    "task": "接通 ConfigEditor 配置对话框到 GUI 工具菜单",
+    "source_doc": "仪器配置对话框接通-代码编程步骤.md",
+    "files_under_test": ["src/gui/main_window.py"],
+    "total_checkpoints": 14
+  },
+  "checkpoints": [
+    {
+      "id": "D01",
+      "category": "导入检查",
+      "title": "PyQt5 导入新增 QDialog 和 QDialogButtonBox",
+      "verify": "检查 main_window.py 头部 QWidgets 导入元组是否包含 QDialog 和 QDialogButtonBox",
+      "expected": "两个类名均出现在 from PyQt5.QtWidgets import (...) 元组中"
+    },
+    {
+      "id": "D02",
+      "category": "导入检查",
+      "title": "新增 ConfigEditor 导入语句",
+      "verify": "检查文件头部是否有 from src.gui.widgets.config_editor import ConfigEditor",
+      "expected": "导入语句存在且路径正确，可成功 import"
+    },
+    {
+      "id": "D03",
+      "category": "对话框创建",
+      "title": "_show_instrument_config 创建 QDialog 并设置基本属性",
+      "verify": "检查方法内是否创建 QDialog(self)，设置窗口标题为'仪器配置'，setModal(True)",
+      "expected": "dialog = QDialog(self); dialog.setWindowTitle('仪器配置'); dialog.setModal(True)"
+    },
+    {
+      "id": "D04",
+      "category": "对话框创建",
+      "title": "ConfigEditor 被实例化并嵌入对话框布局",
+      "verify": "检查是否创建 editor = ConfigEditor(dialog) 并通过 layout.addWidget(editor) 放入布局",
+      "expected": "ConfigEditor 实例化参数为 dialog，显式添加到对话框布局中"
+    },
+    {
+      "id": "D05",
+      "category": "配置加载",
+      "title": "product_serial.port 加载到编辑器的 port_combo",
+      "verify": "打开对话框前，product_serial.port 值是否显示在串口下拉框中",
+      "expected": "port_combo 当前文本与 instrument_config.json 中 product_serial.port 一致"
+    },
+    {
+      "id": "D06",
+      "category": "配置加载",
+      "title": "product_serial.baudrate 加载到编辑器的 baudrate_combo",
+      "verify": "打开对话框时，波特率下拉框是否显示当前配置值",
+      "expected": "baudrate_combo 当前文本与 instrument_config.json 中 product_serial.baudrate 一致"
+    },
+    {
+      "id": "D07",
+      "category": "配置加载",
+      "title": "product_serial.timeout 加载到编辑器的 timeout_spin",
+      "verify": "打开对话框时，超时微调框是否显示当前配置值",
+      "expected": "timeout_spin.value() 与 instrument_config.json 中 product_serial.timeout 一致"
+    },
+    {
+      "id": "D08",
+      "category": "配置加载",
+      "title": "app_config.collection_interval 加载到编辑器的 interval_spin",
+      "verify": "打开对话框时，采集间隔微调框是否显示当前配置值",
+      "expected": "interval_spin.value() 与 app_config.json 中 collection_interval 一致"
+    },
+    {
+      "id": "D09",
+      "category": "按钮交互",
+      "title": "对话框包含确定和取消按钮",
+      "verify": "检查是否创建 QDialogButtonBox(Ok | Cancel)",
+      "expected": "两个标准按钮可见；取消按钮连接到 dialog.reject"
+    },
+    {
+      "id": "D10",
+      "category": "按钮交互",
+      "title": "确定按钮调用 _on_config_accepted 保存配置",
+      "verify": "点击确定后检查 instrument_config.json 和 app_config.json 文件内容是否更新",
+      "expected": "JSON 文件中 port/baudrate/timeout/collection_interval 与对话框当前值一致"
+    },
+    {
+      "id": "D11",
+      "category": "配置保存",
+      "title": "product_serial 四个字段正确写回 instrument_config.json",
+      "verify": "修改串口/波特率/超时后点确定，读取 instrument_config.json 的 product_serial 节",
+      "expected": "port、baudrate、timeout 值与编辑器设置一致，json 格式有效"
+    },
+    {
+      "id": "D12",
+      "category": "配置保存",
+      "title": "collection_interval 正确写回 app_config.json",
+      "verify": "修改采集间隔后点确定，读取 app_config.json 的 collection_interval 字段",
+      "expected": "值更新为编辑器设置值，其他字段未被覆盖或丢失"
+    },
+    {
+      "id": "D13",
+      "category": "日志记录",
+      "title": "打开对话框时记录日志",
+      "verify": "点击工具→仪器配置后，日志区域是否出现'打开仪器配置'",
+      "expected": "日志中显示 [HH:MM:SS] 打开仪器配置"
+    },
+    {
+      "id": "D14",
+      "category": "日志记录",
+      "title": "保存配置时记录日志",
+      "verify": "修改配置并点确定后，日志区域是否出现'仪器配置已保存'",
+      "expected": "日志中显示 [HH:MM:SS] 仪器配置已保存"
+    }
+  ]
+}

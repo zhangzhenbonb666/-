@@ -1,0 +1,171 @@
+{
+  "meta": {
+    "task": "接通 TestRunner 到 GUI 的完整测试执行链路",
+    "source_doc": "TestRunner接通-代码编程步骤.md",
+    "files_under_test": ["main.py", "src/gui/main_window.py"],
+    "total_checkpoints": 23
+  },
+  "checkpoints": [
+    {
+      "id": "C01",
+      "category": "构造传参",
+      "title": "main.py 将 instrument_manager/config_manager/logger 传入 MainWindow 构造",
+      "verify": "检查 main.py 中 MainWindow(...) 调用是否包含三个关键字参数",
+      "expected": "MainWindow(instrument_manager=..., config_manager=..., logger=...)"
+    },
+    {
+      "id": "C02",
+      "category": "构造传参",
+      "title": "MainWindow.__init__ 接收 instrument_manager/config_manager/logger 参数并存储为实例属性",
+      "verify": "检查 MainWindow.__init__ 方法签名和 self.instrument_manager / self.config_manager / self.logger 赋值",
+      "expected": "三个参数均有默认值 None，存储在 self 上"
+    },
+    {
+      "id": "C03",
+      "category": "初始状态",
+      "title": "MainWindow 新增 self.product/self.test_runner/self.data_collector/self.current_flow_path 四成员变量",
+      "verify": "在 __init__ 末尾检查四个变量是否初始化为 None 或空字符串",
+      "expected": "self.product=None, self.test_runner=None, self.data_collector=None, self.current_flow_path=''"
+    },
+    {
+      "id": "C04",
+      "category": "导入检查",
+      "title": "main_window.py 新增必须的 import 语句",
+      "verify": "检查文件头部是否导入 create_product, FlowParser, TestRunner, DataCollector, datetime",
+      "expected": "5个新增 import 均存在且路径正确"
+    },
+    {
+      "id": "C05",
+      "category": "信号连接",
+      "title": "resume_clicked 信号连接到 _resume_test 槽",
+      "verify": "检查 _setup_central_widget 中是否有 self.test_control.resume_clicked.connect(self._resume_test)",
+      "expected": "resume 信号已连接"
+    },
+    {
+      "id": "C06",
+      "category": "信号连接",
+      "title": "flow_selected 信号连接到 _on_flow_selected 槽",
+      "verify": "检查是否连接 flow_selected → _on_flow_selected",
+      "expected": "连接存在，回调更新 self.current_flow_path 并记录日志"
+    },
+    {
+      "id": "C07",
+      "category": "信号连接",
+      "title": "product_selected 信号连接到 _on_product_selected 槽",
+      "verify": "检查是否连接 product_selected → _on_product_selected",
+      "expected": "连接存在，回调更新 globals.current_product_type 和状态栏产品标签"
+    },
+    {
+      "id": "C08",
+      "category": "开始测试",
+      "title": "点击开始前校验：未选择流程文件时弹出警告",
+      "verify": "不选流程文件直接点开始，检查是否弹出 QMessageBox 提示",
+      "expected": "弹出包含'请先选择流程文件'或类似文字的提示框，不执行任何测试逻辑"
+    },
+    {
+      "id": "C09",
+      "category": "开始测试",
+      "title": "点击开始前校验：未选择产品型号时弹出警告",
+      "verify": "选了流程但未选产品型号点开始，检查是否弹出提示",
+      "expected": "弹出包含'请先选择产品型号'或类似文字的提示框"
+    },
+    {
+      "id": "C10",
+      "category": "开始测试",
+      "title": "通过 create_product 工厂方法创建产品实例",
+      "verify": "检查 _start_test 中是否调用 create_product(product_type, port, baudrate)",
+      "expected": "根据 TestControlPanel 中选择的型号和 instrument_config 中的串口配置创建产品"
+    },
+    {
+      "id": "C11",
+      "category": "开始测试",
+      "title": "产品连接串口并处理连接失败",
+      "verify": "检查是否调用 product.connect()；若失败是否有警告弹窗",
+      "expected": "调用 connect()；失败时弹出包含'连接失败'的警告框，不继续执行"
+    },
+    {
+      "id": "C12",
+      "category": "开始测试",
+      "title": "FlowParser 加载并验证流程文件",
+      "verify": "检查是否创建 FlowParser 并调用 load() 和 validate()",
+      "expected": "调用 parser.load() 返回 TestFlow；调用 parser.validate(flow) 返回错误列表"
+    },
+    {
+      "id": "C13",
+      "category": "开始测试",
+      "title": "流程验证失败时弹窗显示错误列表",
+      "verify": "提供包含时间倒序事件的非法 JSON 流程文件，点开始",
+      "expected": "弹出包含错误详情的 QMessageBox，不继续执行"
+    },
+    {
+      "id": "C14",
+      "category": "开始测试",
+      "title": "TestRunner 正确创建并传入 flow/product/instruments/logger",
+      "verify": "检查 TestRunner 构造函数调用参数",
+      "expected": "TestRunner(flow, product, instrument_manager, logger) — 四个参数正确"
+    },
+    {
+      "id": "C15",
+      "category": "信号连接",
+      "title": "TestRunner 的8个信号全部连接到 MainWindow 对应槽函数",
+      "verify": "逐一检查 event_started/event_completed/data_updated/status_changed/error_occurred/test_finished/progress_updated/countdown_updated 的连接",
+      "expected": "8个信号均有 connect() 调用，目标槽函数名与 main_window 中定义一致"
+    },
+    {
+      "id": "C16",
+      "category": "信号连接",
+      "title": "DataCollector.data_collected 连接到 on_data_updated",
+      "verify": "检查 data_collector.data_collected.connect(self.on_data_updated)",
+      "expected": "连接存在"
+    },
+    {
+      "id": "C17",
+      "category": "开始测试",
+      "title": "DataCollector.start_collection 和 TestRunner.start 按顺序调用",
+      "verify": "检查 _start_test 尾部启动顺序",
+      "expected": "先 data_collector.start_collection(csv_path=...)，再 test_runner.start()"
+    },
+    {
+      "id": "C18",
+      "category": "开始测试",
+      "title": "启动后 UI 状态正确更新为运行中",
+      "verify": "调用 start 后检查 test_control.set_running_state 和 status_label",
+      "expected": "set_running_state(True, False)；status_label 显示'运行中'；开始/暂停/停止按钮使能状态正确"
+    },
+    {
+      "id": "C19",
+      "category": "运行时控制",
+      "title": "暂停: 调用 test_runner.pause() + data_collector.stop_collection() + UI更新",
+      "verify": "点击暂停按钮后检查是否依次调用三个操作",
+      "expected": "test_runner.state→PAUSED，采集停止，按钮状态切换（开始禁用、恢复启用）"
+    },
+    {
+      "id": "C20",
+      "category": "运行时控制",
+      "title": "恢复: 调用 test_runner.resume() + data_collector.start_collection() + UI更新",
+      "verify": "点击恢复按钮后检查",
+      "expected": "test_runner.state→RUNNING，采集恢复使用之前的 csv_path，按钮状态切换"
+    },
+    {
+      "id": "C21",
+      "category": "运行时控制",
+      "title": "停止: 调用 test_runner.stop() + data_collector.stop_collection()",
+      "verify": "点击停止按钮后检查",
+      "expected": "test_runner.state→STOPPED，采集停止，按钮全部复位为初始状态"
+    },
+    {
+      "id": "C22",
+      "category": "运行时控制",
+      "title": "跳过事件: 调用 test_runner.skip_current_event()",
+      "verify": "运行中点击跳过，检查日志是否记录跳过的当前事件标签",
+      "expected": "日志出现'跳过事件: xxx'，调度器推进到下一事件"
+    },
+    {
+      "id": "C23",
+      "category": "测试完成",
+      "title": "测试完成时自动停止采集并更新UI为完成状态",
+      "verify": "流程所有事件执行完毕后检查 _on_test_finished 是否被触发",
+      "expected": "data_collector 停止，status_label 显示'测试完成'，按钮恢复初始状态"
+    }
+  ]
+}
